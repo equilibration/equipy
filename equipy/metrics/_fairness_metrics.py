@@ -222,8 +222,8 @@ def unfairness(y: np.ndarray, sensitive_features: Union[np.ndarray, pd.DataFrame
     Example
     -------
     >>> y = np.array([5, 0, 6, 7, 9])
-    >>> sensitive_features = pd.DataFrame({'color': ['red', 'blue', 'green', 'blue'],
-                                           'nb_child': [1, 2, 0, 2]})
+    >>> sensitive_features = pd.DataFrame({'color': ['red', 'blue', 'green', 'blue','red'],
+                                           'nb_child': [1, 2, 0, 2, 2]})
     >>> unf = unfairness(y, sensitive_features, n_min=5)
     >>> print(unf)
     6.0
@@ -240,7 +240,7 @@ def unfairness(y: np.ndarray, sensitive_features: Union[np.ndarray, pd.DataFrame
         lst_unfairness = []
         for modality in modalities:
             y_modality = y[sensitive_feature == modality]
-            lst_unfairness.append(diff_quantile(y, y_modality, n_min))
+            lst_unfairness.append(diff_quantile(y, y_modality, y.size >= n_min))
         new_list.append(max(lst_unfairness))
     unfs = np.sum(new_list)
     return unfs
