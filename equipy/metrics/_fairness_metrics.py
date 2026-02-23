@@ -283,8 +283,9 @@ def unfairness_dict(y_fair_dict: dict[str, np.ndarray],
     {'Base model': 46.0, 'color': 28.0, 'nb_child': 14.0}
     """
     if isinstance(sensitive_features, np.ndarray):
+        n_sensitive_features= 1 if len(sensitive_features.shape)==1 else sensitive_features.shape[1]
         sensitive_features = pd.DataFrame(
-            sensitive_features, columns=[f"sens{i+1}" for i in range(sensitive_features.shape[1])]
+            sensitive_features, columns=[f"sens{i+1}" for i in range(n_sensitive_features)]
             )
 
     unfairness_dict = {}
